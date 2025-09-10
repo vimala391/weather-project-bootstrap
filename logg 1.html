@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+    background-color: rgb(28, 28, 87);
+}
+
+.container {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #2c3e50;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.form-group input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border 0.3s;
+}
+
+.form-group input:not([type="checkbox"]):focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.checkbox-group label {
+    margin-bottom: 0;
+    font-weight: normal;
+}
+
+.password-strength {
+    height: 5px;
+    background: #eee;
+    margin-top: 0.5rem;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.password-strength::before {
+    content: '';
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: red;
+    transition: width 0.3s, background 0.3s;
+}
+
+.error {
+    color: #e74c3c;
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+    display: block;
+    height: 1rem;
+}
+
+button {
+    width: 100%;
+    padding: 1rem;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 1rem;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+button:disabled {
+    background-color: #95a5a6;
+    cursor: not-allowed;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #7f8c8d;
+}
+
+.login-link a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+</style>
+<body>
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('registerForm');
+    const passwordInput = document.getElementById('password');
+    const passwordStrength = document.getElementById('password-strength');
+    const registerBtn = document.getElementById('registerBtn');
+
+    // Real-time password strength indicator
+    passwordInput.addEventListener('input', function() {
+        const password = this.value;
+        let strength = 0;
+        
+        // Length check
+        if (password.length >= 8) strength += 1;
+        
+        // Contains numbers
+        if (/\d/.test(password)) strength += 1;
+        
+        // Contains special chars
+        if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) strength += 1;
+        
+        // Contains upper and lower case
+        if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength += 1;
+        
+        // Update strength meter
+        const strengthBar = passwordStrength.querySelector('::before');
+        let color, width;
+        
+        switch(strength) {
+            case 0:
+                width = '0%';
+                color = 'red';
+                break;
+            case 1:
+                width = '25%';
+                color = 'red';
+                break;
+            case 2:
+                width = '50%';
+                color = 'orange';
+                break;
+            case 3:
+                width = '75%';
+                color = 'yellow';
+                break;
+            case 4:
+                width = '100%';
+                color = 'green';
+                break;
+        }
+        
+        passwordStrength.style.setProperty('--width', width);
+        passwordStrength.style.setProperty('--color', color);
+    });
+
+    // Form submission
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Reset errors
+        document.querySelectorAll('.error').forEach(el => el.textContent = '');
+        
+        // Get form values
+        const fullName = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const termsChecked = document.getElementById('terms').checked;
+        
+        let isValid = true;
+        
+        // Validate full name
+        if (!fullName) {
+            document.getElementById('fullName-error').textContent = 'Full name is required';
+            isValid = false;
+        } else if (fullName.length < 3) {
+            document.getElementById('fullName-error').textContent = 'Name must be at least 3 characters';
+            isValid = false;
+        }
+        
+        // Validate email
+        if (!email) {
+            document.getElementById('email-error').textContent = 'Email is required';
+            isValid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            document.getElementById('email-error').textContent = 'Please enter a valid email';
+            isValid = false;
+        }
+        
+        // Validate phone
+        if (!phone) {
+            document.getElementById('phone-error').textContent = 'Phone number is required';
+            isValid = false;
+        } else if (!/^[\d\s\-()+]{10,15}$/.test(phone)) {
+            document.getElementById('phone-error').textContent = 'Please enter a valid phone number';
+            isValid = false;
+        }
+        
+        // Validate password
+        if (!password) {
+            document.getElementById('password-error').textContent = 'Password is required';
+            isValid = false;
+        } else if (password.length < 8) {
+            document.getElementById('password-error').textContent = 'Password must be at least 8 characters';
+            isValid = false;
+        } else if (!/[A-Z]/.test(password)) {
+            document.getElementById('password-error').textContent = 'Password must contain at least one uppercase letter';
+            isValid = false;
+        } else if (!/[a-z]/.test(password)) {
+            document.getElementById('password-error').textContent = 'Password must contain at least one lowercase letter';
+            isValid = false;
+        } else if (!/\d/.test(password)) {
+            document.getElementById('password-error').textContent = 'Password must contain at least one number';
+            isValid = false;
+        }
+        
+        // Validate confirm password
+        if (password !== confirmPassword) {
+            document.getElementById('confirmPassword-error').textContent = 'Passwords do not match';
+            isValid = false;
+        }
+        
+        // Validate terms checkbox
+        if (!termsChecked) {
+            document.getElementById('terms-error').textContent = 'You must accept the terms and conditions';
+            isValid = false;
+        }
+        
+        if (isValid) {
+            // Disable button during submission
+            registerBtn.disabled = true;
+            registerBtn.textContent = 'Registering...';
+            
+            // Simulate API call (replace with actual fetch/AJAX)
+            setTimeout(() => {
+                alert('Account create successful!...');
+                window.location.href = 'sky weather.html';
+            }, 1500);
+        }
+    });
+});
+        </script>
+    <div class="container">
+        <h1>Create New Account</h1>
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Enter your full name">
+                <span class="error" id="fullName-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email">
+                <span class="error" id="email-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                <span class="error" id="phone-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create password">
+                <div class="password-strength" id="password-strength"></div>
+                <span class="error" id="password-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password">
+                <span class="error" id="confirmPassword-error"></span>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="terms" name="terms">
+                <label for="terms">I agree to the <a href="term and condition.html">Terms and Conditions</a></label>
+                <span class="error" id="terms-error"></span>
+            </div>
+
+            <button type="submit" id="registerBtn">Register</button>
+
+            <p class="login-link">Already have an account? <a href="logg 2.html">Login here</a></p>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

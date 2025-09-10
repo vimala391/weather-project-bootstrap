@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>sky update Reviews</title>
+  <link rel="stylesheet" href="style.css" >
+</head>
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #49c7c7, #c24990);
+  padding: 20px;
+  margin: 0;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+form label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px;
+  width: 100%;
+  background: #7d0aaa;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #005fa3;
+}
+
+
+@media (max-width: 600px) {
+  .container {
+    padding: 15px;
+  }
+
+  button {
+    font-size: 14px;
+  }
+
+  form input,
+  form select,
+  form textarea {
+    font-size: 14px;
+  }
+}
+
+</style>
+<body>
+  <script>
+    $(document).ready(function () {
+  $('#reviewForm').on('submit', function (e) {
+    e.preventDefault();
+
+    const name = $('#name').val();
+    const rating = $('#rating').val();
+    const comment = $('#comment').val();
+
+    if (!name || !rating || !comment) return;
+
+    const reviewHTML = `
+      <li>
+        <strong>${name}</strong> - ${'⭐'.repeat(rating)}<br/>
+        <p>${comment}</p>
+      </li>
+    `;
+
+    $('#reviewList').prepend(reviewHTML);
+
+    // Clear form
+    $('#name').val('');
+    $('#rating').val('');
+    $('#comment').val('');
+  });
+});
+
+  </script>
+  <div class="container">
+    <h1>Sky Update Reviews</h1>
+
+    <form id="reviewForm">
+      <label for="name">Name:</label>
+      <input type="text" id="name" required>
+
+      <label for="rating">Rating:</label>
+      <select id="rating" required>
+        <option value="">Select</option>
+        <option value="5">⭐⭐⭐⭐⭐</option>
+        <option value="4">⭐⭐⭐⭐</option>
+        <option value="3">⭐⭐⭐</option>
+        <option value="2">⭐⭐</option>
+        <option value="1">⭐</option>
+      </select>
+
+      <label for="comment">Comment:</label>
+      <textarea id="comment" rows="4" required></textarea>
+
+      <button type="submit">Submit Review</button>
+    </form>
+
+  </div>
+  <h2 style="text-align: center;">Thankyou For Your Review</h3>
+ <p style="color:black;">Weather refers to the short-term, daily atmospheric conditions at a specific location,
+   while climate represents the long-term average weather patterns of a region. Climate is essentially
+    the average weather conditions observed over many years, including factors like temperature, precipitation, 
+    and wind patterns.</p> 
+
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

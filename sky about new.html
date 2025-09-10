@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | WeatherSphere</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<style>
+/* General Styles */
+:root {
+    --primary: #0d6efd;
+    --primary-light: #e7f1ff;
+    --dark: #212529;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    line-height: 1.6;
+    background-color:#212529;
+}
+
+/* Navigation */
+.navbar {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.bg-primary-gradient {
+    background: linear-gradient(135deg, #111111 0%, #111111 100%);
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+
+/* Mission Cards */
+.mission-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 10px;
+}
+
+.mission-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+/* Team Cards */
+.team-card {
+    transition: transform 0.3s ease;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+}
+
+.team-card img {
+    transition: transform 0.5s ease;
+}
+
+.team-card:hover img {
+    transform: scale(1.05);
+}
+
+.social-links a {
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--primary) !important;
+}
+
+/* Testimonials */
+.testimonial-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.carousel-control-prev, .carousel-control-next {
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 1;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .about-hero {
+        text-align: center;
+        padding: 4rem 0;
+    }
+    
+    .about-hero img {
+        margin-top: 2rem;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+    }
+}
+</style>
+<body>
+    <script>
+$(document).ready(function() {
+    // Set current year in footer
+    $('#current-year').text(new Date().getFullYear());
+    
+    // Read more/less toggle for Our Story
+    $('#story-more-btn').click(function() {
+        const $btn = $(this);
+        const $moreContent = $('#more-story');
+        
+        $moreContent.collapse('toggle');
+        
+        if ($btn.text() === 'Read More') {
+            $btn.html('<i class="fas fa-chevron-up me-2"></i>Read Less');
+        } else {
+            $btn.html('<i class="fas fa-chevron-down me-2"></i>Read More');
+        }
+    });
+    
+            // Show toast notification
+            const toast = $(`
+                <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+                    <div class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+                        <div class="toast-header bg-primary text-white">
+                            <strong class="me-auto">Tech Demo</strong>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+                        </div>
+                        <div class="toast-body">
+                            <i class="fas fa-play-circle me-2 text-primary"></i> 
+                            Now playing: WeatherSphere Technology Overview
+                        </div>
+                    </div>
+                </div>
+            `);
+            
+            $('body').append(toast);
+            
+            // Reset button after delay
+            setTimeout(function() {
+                $btn.html('<i class="fas fa-play-circle me-2"></i>See Our Tech in Action');
+                toast.remove();
+            }, 3000);
+        }, 1500);
+    
+    // Meet team button animation
+    $('#meet-team-btn').hover(
+        function() {
+            $(this).find('i').addClass('fa-bounce');
+        },
+        function() {
+            $(this).find('i').removeClass('fa-bounce');
+        }
+    );
+    
+    // Smooth scrolling for navigation
+    $('a[href^="#"]').on('click', function(e) {
+        e.preventDefault();
+        
+        const target = this.hash;
+        const $target = $(target);
+        
+        $('html, body').animate({
+            'scrollTop': $target.offset().top
+        }, 800, 'swing', function() {
+            window.location.hash = target;
+        });
+    });
+    
+    // Initialize tooltips
+    $('[data-bs-toggle="tooltip"]').tooltip();
+    
+    // Animate mission cards on scroll
+    $(window).scroll(function() {
+        $('.mission-card').each(function() {
+            const cardPosition = $(this).offset().top;
+            const scrollPosition = $(window).scrollTop() + $(window).height();
+            
+            if (scrollPosition > cardPosition) {
+                $(this).addClass('animate__animated animate__fadeInUp');
+            }
+        });
+    });
+    
+    // Trigger animation on page load
+    $(window).trigger('scroll');
+    </script>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary-gradient">
+        <div class="container">
+            <a class="navbar-brand" >
+            Sky Update
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                                                <a class="nav-link" href="sky update.html">Home</a>
+
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="footer.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" href="logg 1.html">Log in</a>
+
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Main Content -->
+    <main>
+        <!-- Our Story Section -->
+        <section class="py-5 bg-light">
+            <div class="container py-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <img src="clear 22.jpg" 
+                             alt="Weather station" class="img-fluid rounded shadow">
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="fw-bold mb-4 text-primary">About Our Sky Update</h2>
+                        <p class="lead">Weather refers to the short-term, daily atmospheric conditions at a specific location, 
+       <p> Weather and climate are fundamentally different, with weather referring to short-term atmospheric 
+        conditions (hours, days, weeks) and climate referring to long-term average weather patterns (usually 30 years). 
+        In essence, weather is what's happening outside right now, while climate is what you can expect to happen in a 
+        place over a long period. </p>
+                        <div class="mt-4">
+                            <a href="https://en.wikipedia.org/wiki/Weather">
+                            <button class="btn btn-primary me-2" id="story-more-btn">Read More</button></a>
+                            <div id="more-story" class="mt-3 collapse">
+                                <p>In our early days, we focused on hyper-local forecasts for farmers in the Midwest. As our reputation for accuracy grew, so did our audience. By 2015, we had developed our first mobile app, bringing real-time weather alerts to thousands of users.</p>
+                                <p>Today, we partner with national weather services and universities to improve forecasting models and provide the most reliable weather predictions possible.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Mission Section -->
+        <section id="our-mission" class="py-5 bg-white">
+            <div class="container py-5">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold text-primary">Our Mission And Values</h2>
+                    <p class="lead">Guiding principles that shape everything we do</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card h-100 border-0 shadow-sm mission-card">
+                            <div class="card-body text-center p-4">
+                                <div class="icon-wrapper bg-primary-light mb-4">
+                                    <i class="fas fa-bullseye text-primary fa-2x"></i>
+                                </div>
+                                <h4 class="fw-bold mb-3">Accuracy</h4>
+                                <p>We prioritize precise forecasts using the latest technology and scientific methods.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card h-100 border-0 shadow-sm mission-card">
+                            <div class="card-body text-center p-4">
+                                <div class="icon-wrapper bg-primary-light mb-4">
+                                    <i class="fas fa-shield-alt text-primary fa-2x"></i>
+                                </div>
+                                <h4 class="fw-bold mb-3">Safety</h4>
+                                <p>Protecting lives with timely severe weather alerts and preparedness information.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card h-100 border-0 shadow-sm mission-card">
+                            <div class="card-body text-center p-4">
+                                <div class="icon-wrapper bg-primary-light mb-4">
+                                    <i class="fas fa-graduation-cap text-primary fa-2x"></i>
+                                </div>
+                                <h4 class="fw-bold mb-3">Education</h4>
+                                <p>Helping our community understand weather patterns and climate science.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card h-100 border-0 shadow-sm mission-card">
+                            <div class="card-body text-center p-4">
+                                <div class="icon-wrapper bg-primary-light mb-4">
+                                    <i class="fas fa-heart text-primary fa-2x"></i>
+                                </div>
+                                <h4 class="fw-bold mb-3">Community</h4>
+                                <p>Serving as a trusted resource for all our neighbors in every season.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="our-team" class="py-5 bg-white">
+            <div class="container py-5">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold text-primary">Meet Our Meteorologists</h2>
+                    <p class="lead">The experts behind your forecast</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card team-card border-0 shadow-sm h-100">
+                            <img src="fourrrrrrrrrrrrrrrrr.jpg" class="card-img-top" alt="Sarah Johnson">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold">Sarah Johnson</h5>
+                                <p class="text-primary mb-3">Chief Meteorologist</p>
+                                <p class="card-text">25 years experience in severe weather forecasting</p>
+                                <div class="social-links mt-3">
+                                    <a href="#" class="text-muted mx-1"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" class="text-muted mx-1"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#" class="text-muted mx-1"><i class="fas fa-envelope"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card team-card border-0 shadow-sm h-100">
+                            <img src="threeeeeeeeeeeeeeeeeee.jpg" class="card-img-top" alt="Michael Chen">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold">Michael Chen</h5>
+                                <p class="text-primary mb-3">Technology Director</p>
+                                <p class="card-text">Develops our forecasting algorithms and systems</p>
+                                <div class="social-links mt-3">
+                                    <a href="#" class="text-muted mx-1"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" class="text-muted mx-1"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#" class="text-muted mx-1"><i class="fas fa-envelope"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card team-card border-0 shadow-sm h-100">
+                            <img src="twoooooooooooooooo.jpg" class="card-img-top" alt="Emma Rodriguez">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold">Hellana</h5>
+                                <p class="text-primary mb-3">Broadcast Meteorologist</p>
+                                <p class="card-text">Your friendly face for daily weather updates</p>
+                                <div class="social-links mt-3">
+                                    <a href="#" class="text-muted mx-1"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" class="text-muted mx-1"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#" class="text-muted mx-1"><i class="fas fa-envelope"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card team-card border-0 shadow-sm h-100">
+                            <img src="oneeeeeeeeeeeeeeeeeeeeeeeeee.jpg" class="card-img-top" alt="David Kim">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold">Henna</h5>
+                                <p class="text-primary mb-3">Climate Specialist</p>
+                                <p class="card-text">Analyzes long-term patterns and climate trends</p>
+                                <div class="social-links mt-3">
+                                    <a href="#" class="text-muted mx-1"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" class="text-muted mx-1"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#" class="text-muted mx-1"><i class="fas fa-envelope"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-5">
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-5 bg-light">
+            <div class="container py-5">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold text-primary">What Our Community Says</h2>
+                    <p class="lead">Trusted by thousands of users daily</p>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <div class="testimonial-card text-center p-4 p-lg-5">
+                                        <img src="reeeeeeeeeeeeeeee.jpg" class="rounded-circle mb-4" width="80" alt="User">
+                                        <p class="lead mb-4">"WeatherSphere's alerts saved our family during last year's tornado outbreak. Their accuracy and timely warnings are unmatched in our area."</p>
+                                        <h5 class="mb-1">Jennifer P.</h5>
+                                        <p class="text-muted">Local Farmer</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="testimonial-card text-center p-4 p-lg-5">
+                                        <img src="meeeeeeeeeeeeee.jpg" class="rounded-circle mb-4" width="80" alt="User">
+                                        <p class="lead mb-4">"As a pilot, I rely on WeatherSphere's detailed aviation forecasts. Their wind and visibility predictions are consistently accurate."</p>
+                                        <h5 class="mb-1">Captain Mark T.</h5>
+                                        <p class="text-muted">Commercial Pilot</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="testimonial-card text-center p-4 p-lg-5">
+                                        <img src="eeeeeeeeeeeee.jpg" class="rounded-circle mb-4" width="80" alt="User">
+                                        <p class="lead mb-4">"The mobile app is my go-to for planning outdoor events. The hour-by-hour forecast is incredibly precise."</p>
+                                        <h5 class="mb-1">Lisa M.</h5>
+                                        <p class="text-muted">Event Planner</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-5 bg-blue text-white" style="background-color: #1d1d64;">
+            <div class="container py-4 text-center">
+                <h2 class="fw-bold mb-4">Ready for Sky Update?</h2>
+                <p class="lead mb-5">Download our app or sign up for premium alerts today</p>
+                <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+                    <a href="https://www.apple.com/in/app-store/" class="btn btn-light btn-lg px-4">
+                        <i class="fab fa-apple me-2"></i>App Store
+                    </a>
+                    <a href="https://play.google.com/store/games?hl=en" class="btn btn-light btn-lg px-4">
+                        <i class="fab fa-google-play me-2"></i>Google Play
+                    </a> 
+                </div>
+            </div>
+        </section>
+    </main>
+<br>
+    <!-- Footer -->
+            <div class="text-center">
+                <p class="mb-0" style="color: white;">&copy; 2025 Sky Update. All rights reserved.</p>
+            </div>
+<br>
+    <!-- Scripts -->
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
+

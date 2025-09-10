@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sky update</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+
+</head>
+<style>
+       * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+    
+}
+
+body {
+    background-color: #1d1d64;
+    color: #f7f4f4;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 2rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #3498db;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.hamburger .line {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+    
+    .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background-color: #2c3e50;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-around;
+        transition: left 0.5s ease;
+    }
+    
+    .nav-links.active {
+        left: 0;
+    }
+    
+    .nav-links li {
+        margin: 0;
+        opacity: 0;
+    }
+    
+    .nav-links.active li {
+        opacity: 1;
+        animation: fadeIn 0.5s ease forwards;
+    }
+    
+    .nav-links li:nth-child(1) {
+        animation-delay: 0.2s;
+    }
+    
+    .nav-links li:nth-child(2) {
+        animation-delay: 0.4s;
+    }
+    
+    .nav-links li:nth-child(3) {
+        animation-delay: 0.6s;
+    }
+    
+    .nav-links li:nth-child(4) {
+        animation-delay: 0.8s;
+    }
+    
+    .nav-links li:nth-child(5) {
+        animation-delay: 1s;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    .hamburger.active .line:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+    
+    .hamburger.active .line:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active .line:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+} 
+footer {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3px;
+    background-color: #2c3e50;
+
+}
+
+footer p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 1.5s ease-out;
+    color: black;
+}
+html {
+  box-sizing: border-box;
+}
+.about-section {
+  text-align: center;
+  height: 100%;
+  width: 100%;
+  margin: 0px;
+  align-items: center;
+  padding: 0px;
+}
+.about-section h3{
+  margin: 0px;
+  margin-bottom: 40px;
+  margin-top: 0px;
+
+}
+.second{
+  margin: 0px;
+  margin-bottom: 10px;
+  margin-top: 40px;
+
+}
+
+h3:hover{
+      opacity: 0.5;
+    }
+
+.title {
+  color: grey;
+}
+@media (max-width: 768px) {
+     h3 {
+        font-size: 2.5rem;
+    }
+    
+    p{
+        font-size: 1rem;
+    }
+    
+}
+@media (max-width: 480px) {
+    h3 {
+        font-size: 2rem;
+    }
+     p {
+        font-size: 1rem;
+    }
+    .second-button {
+        padding: 10px 25px;
+        font-size: 1rem;
+    }
+}
+.carousel-inner{
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+.carousel-inner img{
+  width: 500px;
+  height: 600px;
+}
+.carousel-caption{
+    text-align: center;
+    margin-bottom: 120px;
+    font-size: 20px;
+}
+
+.container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .image-container {
+            position: relative;
+            width: 100%;
+            padding-top: 100%; 
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .image-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-container:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-container.active {
+            box-shadow: 0 0 0 3px #020202;
+        }
+        
+        .content-container {
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .content-paragraph {
+            width: 100%;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 992px) {
+            .image-grid {
+                grid-template-columns: auto auto auto auto;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .image-grid {
+                grid-template-columns: auto auto ;
+            } 
+        }
+.update{
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+    .map-wrapper {
+      max-width: 80%;
+      max-height: 50%;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .map-container {
+      position: relative;
+      padding-bottom: 56.25%; 
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .map-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 768px) {
+      .map-container {
+        padding-bottom: 75%; 
+      }
+    }
+
+    @media (max-width: 480px) {
+      .map-container {
+        padding-bottom: 100%; 
+      }
+    }
+
+html {
+  box-sizing: border-box;
+}
+.about-section {
+  text-align: center;
+  color: white;
+  height: 100%;
+  width: 100%;
+
+}
+h2{
+  margin: 0px;
+  margin-bottom: 40px;
+  margin-top: 10px;
+
+}
+.second{
+  margin: 0px;
+  margin-bottom: 10px;
+  margin-top: 40px;
+
+}
+
+h2:hover{
+      opacity: 0.5;
+    }
+
+.title {
+  color: grey;
+}
+@media (max-width: 768px) {
+     h2 {
+        font-size: 2.5rem;
+    }
+    
+    p{
+        font-size: 1rem;
+    }
+    
+}
+@media (max-width: 480px) {
+    h2 {
+        font-size: 2rem;
+    }
+     p {
+        font-size: 1rem;
+    }
+    .second-button {
+        padding: 10px 25px;
+        font-size: 1rem;
+    }
+}
+.second-button {
+    display: inline-block;
+    background-color: rgb(12, 12, 12);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border: 2px solid #1a1919;
+    animation: fadeInUp 1s ease-out;
+}
+.second-button:hover {
+    background-color: transparent;
+    color: #302f2f;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+.second {
+  text-align: center;
+  color: white;
+  height: 100%;
+  width: 100%;
+
+}
+
+.gallery-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.gallery-container h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.gallery-item {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    background-color: white;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-image:hover {
+    opacity: 0.9;
+}
+
+.gallery-content {
+    padding: 15px;
+}
+
+.gallery-content h3 {
+    margin-top: 0;
+    color: #444;
+}
+
+.description {
+    color: #666;
+    font-size: 14px;
+}
+
+.full-desc {
+    color: #444;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+.second-button {
+    display: inline-block;
+    background-color: rgb(218, 211, 211);
+    color: rgb(14, 13, 13);
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border: 2px solid #1a1919;
+    animation: fadeInUp 1s ease-out;
+}
+.second-button:hover {
+    background-color: transparent;
+    color:white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+.second {
+  text-align: center;
+  height: 100%;
+  width: 100%;
+}
+footer {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3px;
+    background-color: #080808;
+    color: white;
+
+}
+
+footer p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 1.5s ease-out;
+}
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+    color: black;
+    background-color: rgb(10, 134, 172);
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    animation: fadeInDown 1s ease-out;
+    color: black;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 1.5s ease-out;
+    color: black;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: hsl(0, 0%, 9%);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border: 2px solid #181717;
+    animation: fadeInUp 1s ease-out;
+}
+
+.cta-button:hover {
+    background-color: transparent;
+    color: #141414;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+    
+    .cta-button {
+        padding: 10px 25px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
+
+footer a {
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #ffc107 !important;
+}
+
+.social-icons a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    margin-right: 5px;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background: #ffc107;
+    color: #000 !important;
+}
+        
+        .sticky-email {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #ff5722;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .sticky-email:hover {
+            transform: scale(1.1);
+            background-color: #e64a19;
+        }
+        
+        .sticky-email i {
+            color: white;
+            font-size: 30px;
+        }
+        
+        .email-modal {
+            display: none;
+            position: fixed;
+            bottom: 50px;
+            right: 30px;
+            width: 300px;
+            background-color: rgb(10, 218, 20);
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            z-index: 1001;
+            padding: 20px;
+            animation: slideIn 0.3s ease-out;
+            height: 500px;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+            color: #333;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #131313;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 80%;
+            padding: 10px;
+            border: 1px solid #0b07e9;
+            border-radius: 4px;
+            font-size: 14px;
+            
+
+        }
+        
+        .form-group textarea {
+            height: 10px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: #8607a0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 80%;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: #a44cdf;
+        }
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 20px;
+            bottom: 20px;
+            left: 0;
+            width: 50px;
+            height: 10px;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: none;
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid #ff5722;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+
+
+</style>
+<body>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    const links = document.querySelectorAll('.nav-links li');
+    
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        
+        links.forEach((link, index) => {
+            if (link.style.animation) {
+                link.style.animation = '';
+            } else {
+                link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
+            }
+        });
+        
+        hamburger.classList.toggle('active');
+    });
+});
+    </script>
+    <header>
+        <section class="home"id="home">
+        <nav class="navbar">
+            <div class="logo">Sky Update</div>
+            <ul class="nav-links">
+                <li><a href="sky update.html">Home</a></li>
+                <li><a href="logg 1.html">Log In</a></li>
+                <li><a href="sky about new.html">About Us</a></li>
+                <li><a href="sky update review.html">Review</a></li>
+
+            </ul>
+            <div class="hamburger">
+                <div class="line"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+            </div>
+        </nav>
+    </header>
+    <div id="carouselExampleCaptions" class="carousel slide">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="clear sky.jpg" class="d-block w-100" alt="...">
+        <div class="carousel-caption d-none d-md-block">
+          <h3>Welcome to our Sky Update</h3>
+          <h2>Clear Sky</h2>
+</div>
+          </div>
+          <div class="carousel-item">
+            <img src="rainy climate.webp" class="d-block w-100" alt="...">
+                    <div class="carousel-caption d-none d-md-block">
+          <h3 style="color: black;">Welcome to our Sky Update</h3>
+          <h2 style="color: black;">Rainy</h2>
+</div>
+          </div>
+          <div class="carousel-item">
+            <img src="snow.jpg" class="d-block w-100" alt="...">
+                    <div class="carousel-caption d-none d-md-block">
+          <h3>Welcome to our Sky Update</h3>
+          <h2>Snow</h2>
+</div>
+          </div>
+          <div class="carousel-item">
+            <img src="mist climate.jpg" class="d-block w-100" alt="...">
+                    <div class="carousel-caption d-none d-md-block">
+          <h3>Welcome to our Sky Update</h3>
+          <h2>Mist</h2>
+</div>
+
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>  
+                <div class="hero">
+        <div class="hero-content">
+            <h1 style="color:white ;">Sky Update</h1>
+            <p style="color: white;">Get The Latest Weather Update</p>
+            <p style="color: white;">    
+      Weather and climate are fundamentally different, with weather referring to short-term atmospheric 
+        conditions (hours, days, weeks) and climate referring to long-term average weather patterns (usually 30 years). 
+
+</p>
+
+                        <a href="logg 1.html" class="cta-button">Log In</a>
+
+        </div>
+    </div>
+
+                  <div class="update">
+            <div class="about-section">
+                <br>
+        <h3>Description</h3>
+        <p>        Weather and climate are fundamentally different, with weather referring to short-term atmospheric 
+        conditions (hours, days, weeks) and climate referring to long-term average weather patterns (usually 30 years). 
+        In essence, weather is what's happening outside right now, while climate is what you can expect to happen in a 
+        place over a long period.Weather and climate are fundamentally different, with weather.
+
+</p>
+
+            <br>
+            <div class="container">
+        <div class="image-grid">
+            <div class="image-container" onclick="toggleContent(1)">
+                <img src="clear sky.jpg" alt="clear sky">
+            </div>
+            <div class="image-container" onclick="toggleContent(2)">
+                <img src="rainy climate.webp" alt="rainy">
+            </div>
+            <div class="image-container" onclick="toggleContent(3)">
+                <img src="mist climate.jpg" alt="mist">
+            </div>
+            <div class="image-container" onclick="toggleContent(4)">
+                <img src="snow.jpg" alt="snow">
+            </div>
+        </div>
+        
+        <div class="content-container" style="color: black;">
+            <div class="content-paragraph" id="content-1">
+                <h3>Clear Sky</h3>
+<p>    A "clear sky climate" refers to a hypothetical weather condition where the sky is free of clouds and other hydrometeors, like rain or snow, allowing for the full penetration of solar radiation. This is the basis for understanding the atmospheric and climate conditions when clouds are absent. 
+</p> 
+<p>        Weather and climate are fundamentally different, with weather referring to short-term atmospheric 
+        conditions (hours, days, weeks) and climate referring to long-term average weather patterns (usually 30 years). 
+        In essence, weather is what's happening outside right now, while climate is what you can expect to happen in a 
+        place over a long period. 
+</p>
+</div>
+            <div class="content-paragraph" id="content-2">
+                <h3>Rain</h3>
+<P>    A rainy climate, characterized by frequent and substantial rainfall, is a significant factor in shaping ecosystems, agriculture, and human life. It is a period of wet weather, often associated with the monsoon season in many parts of the world. 
+</p> 
+<p>        Weather and climate are fundamentally different, with weather referring to short-term atmospheric 
+        conditions (hours, days, weeks) and climate referring to long-term average weather patterns (usually 30 years). 
+        In essence, weather is what's happening outside right now, while climate is what you can expect to happen in a 
+        place over a long period. 
+</p>
+
+</div>
+            <div class="content-paragraph" id="content-3">
+                <h3>Mist</h3>
+<p>Mist is an atmospheric phenomenon characterized by tiny water droplets suspended in the air, reducing visibility to 1 kilometer or more. It's a lighter, less dense form of fog, and often appears as a thin, grayish veil over the landscape. Mist typically forms when moist air cools and condenses, usually at ground level or in areas near water sources. 
+</p>  
+<p>        Weather and climate are fundamentally different, with weather referring to short-term atmospheric 
+        conditions (hours, days, weeks) and climate referring to long-term average weather patterns (usually 30 years). 
+        In essence, weather is what's happening outside right now, while climate is what you can expect to happen in a 
+        place over a long period. 
+</p>
+
+            </div>
+            <div class="content-paragraph" id="content-4">
+                <h3>Snow</h3>
+<P>  Snow climates, also known as EF or polar climates, are characterized by persistently cold temperatures, low precipitation, and large annual temperature ranges. These climates occur in high latitudes and at high altitudes, especially in mountainous regions of the Northern and Southern Hemispheres. 
+</P>
+<p>        
+        Weather and climate are fundamentally different, with weather referring to short-term atmospheric 
+        conditions (hours, days, weeks) and climate referring to long-term average weather patterns (usually 30 years). 
+        In essence, weather is what's happening outside right now, while climate is what you can expect to happen in a 
+        place over a long period. 
+</p>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<br>
+<br>
+<br>
+<br>
+<h2 style="text-align: center;">Sky Update News</h2>
+<br>
+<p>      
+Weather refers to the short-term, daily atmospheric conditions at a specific location, while climate
+ represents the long-term average weather patterns of a region. Climate is essentially the average weather conditions 
+observed over many years, including factors like temperature, precipitation, and wind patterns.</p>
+<br>
+<div class="about-section">
+    <div class="gallery-container">
+        <h1>Weather News</h1>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="clear sky 2.jpg" alt="clear sky" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Clear Sky</h3>
+                    <p class="description">  A "clear sky climate" refers to a hypothetical weather condition where sky is free of clouds and other hydrometeors, like rain or snow, allowing for the full
+                          penetration of solar radiation. 
+                    </p>
+                    <p class="full-desc" style="display: none;">This is the basis for understanding the atmospheric and climate conditions when clouds are absent. 
+                    </p>
+                                          <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="2 rain.jpg" alt="rain" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Rainy</h3>
+                    <p class="description"> A rainy climate, characterized by frequent and substantial rainfall, is a significant factor
+                         in shaping ecosystems, agriculture, and human life </p>
+                    <p class="full-desc" style="display: none;">It is a period of wet weather, 
+                        often associated with the monsoon season in many parts of the world.</p>
+                                              <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="cloudy.jpg" alt="cloudy" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>cloudy</h3>
+                    <p class="description"> A cloudy climate, characterized by frequent and substantial rainfall, is a significant factor
+                         in shaping ecosystems, agriculture, and human life </p>
+                    <p class="full-desc" style="display: none;">It is a period of wet weather, 
+                        often associated with the monsoon season in many parts of the world.</p>
+                                              <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+
+                </div>
+            </div>
+                 <div class="gallery-item">
+                <img src="flood.jpg" alt="rain" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Flood</h3>
+                    <p class="description"> A flood climate, characterized by frequent and substantial rainfall, is a significant factor
+                         in shaping ecosystems, agriculture, and human life </p>
+                    <p class="full-desc" style="display: none;">It is a period of wet weather, 
+                        often associated with the monsoon season in many parts of the world.</p>
+                                              <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="tornado.jpg" alt="rain" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Tornado</h3>
+                    <p class="description"> A tornado climate, characterized by frequent and substantial rainfall, is a significant factor
+                         in shaping ecosystems, agriculture, and human life </p>
+                    <p class="full-desc" style="display: none;">It is a period of wet weather, 
+                        often associated with the monsoon season in many parts of the world.</p>
+                                              <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="windy.jpg" alt="windy" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Windy</h3>
+                    <p class="description"> A windy climate, characterized by frequent and substantial rainfall, is a significant factor
+                         in shaping ecosystems, agriculture, and human life </p>
+                    <p class="full-desc" style="display: none;">It is a period of wet weather, 
+                        often associated with the monsoon season in many parts of the world.</p>
+                                              <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="snow 2.jpg" alt="snow class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Snow</h3>
+                    <p class="description">Snow climates, also known as EF or polar climates, are characterized by persistently 
+                         temperatures, low precipitation, and large annual temperature ranges. 
+                    </p>
+                    <p class="full-desc" style="display: none;">These climates occur in high latitudes and at high altitudes, especially in mountainous regions of the Northern 
+                        and Southern Hemispheres. 
+                      </p>
+                      <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+                </div>
+            </div>
+                        <div class="gallery-item">
+                <img src="thunder and lighting778.jpg" alt="snow class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Thunder And Lighting</h3>
+                    <p class="description"> thunder and lighting climates, also known as EF or polar climates, are characterized by persistently 
+                         temperatures, low precipitation, and large annual temperature ranges. 
+                    </p>
+                    <p class="full-desc" style="display: none;">These climates occur in high latitudes and at high altitudes, especially in mountainous regions of the Northern 
+                        and Southern Hemispheres. 
+                      </p>
+                      <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="misttt.jpg" alt="mist" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Mist </h3>
+                    <p class="description">Mist is an atmospheric phenomenon characterized by tiny water droplets suspended in the air, reducing 
+                        visibility to 1 kilometer or more. It's a lighter, less dense form of fog, and often appears as a thin, grayish veil over the landscape.
+                    </p>
+                                                                <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+
+                    <p class="full-desc" style="display: none;"> Mist typically forms when moist air cools and condenses, usually at ground level or in areas near water sources. 
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+
+
+  <div class="map-wrapper">
+      <h2 style="text-align: center;">Sky Update Map</h2>
+    <br>
+<p>    
+      Weather and climate are fundamentally different, with weather referring to short-term atmospheric 
+        conditions (hours, days, weeks) and climate referring to long-term average weather patterns (usually 30 years). 
+
+</p>
+<br>
+<br>
+
+    <div class="map-container">
+<iframe width="650" height="450" src="https://embed.windy.com/embed2.html?lat=10.998&lon=77.015&detailLat=10.998&detailLon=77.015&width=650&height=450&zoom=5&level=surface&overlay=wind&menu=&message=true&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=default&metricTemp=default&radarRange=-1" frameborder="0"></iframe>
+    </div>
+  </div>
+
+<br>
+<br>
+<br>
+<br>
+        <section class="py-5 bg-blue text-white" style="background-color: #1d1d64;">
+            <div class="container py-4 text-center">
+                <h2 class="fw-bold mb-4">Ready for Sky Update?</h2>
+                <p class="lead mb-5">Download our app or sign up for premium alerts today</p>
+                <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+                    <a href="https://www.apple.com/in/app-store/" class="btn btn-light btn-lg px-4">
+                        <i class="fab fa-apple me-2"></i>App Store
+                    </a>
+                    <a href="https://play.google.com/store/games?hl=en" class="btn btn-light btn-lg px-4">
+                        <i class="fab fa-google-play me-2"></i>Google Play
+                    </a> 
+                </div>
+            </div>
+        </section>
+    </main>
+<br>
+<br>
+          <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5>Sky Update</h5>
+                    <p style="color: white;">
+      Weather and climate are fundamentally different, with weather referring to short-term atmospheric conditions.
+
+                    </p>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Home</a></li>
+                        <li><a href="#" class="text-white">About Us</a></li>
+                        <li><a href="#" class="text-white">Log in</a></li>
+                        <li><a href="#" class="text-white">Review</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <br>
+                    <br>
+                    <h5>Get Current Weather </h5>
+                    <p style="color: white;">Log in our Sky update</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p class="mb-0" style="color: white;">&copy; 2025 Sky Update. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    
+    <div class="sticky-email" id="emailIcon">
+        <i class="fas fa-envelope"></i>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    <div class="email-modal" id="emailModal">
+        <div class="modal-header">
+            <h3>Contact Us</h3>
+            <button class="close-btn" id="closeModal">&times;</button>
+        </div>
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" required>
+            </div>
+            <div class="form-group">
+                <label for="message" >Message</label>
+                <input type="message" id="message" name="message" required>
+            </div>
+            <div class="spinner" id="spinner"></div>
+            <button type="submit" class="submit-btn" id="submitBtn">Send Message</button>
+        </form>
+        <br>
+                <br>
+
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const emailIcon = document.getElementById('emailIcon');
+            const overlay = document.getElementById('overlay');
+            const emailModal = document.getElementById('emailModal');
+            const closeModal = document.getElementById('closeModal');
+            const contactForm = document.getElementById('contactForm');
+            const spinner = document.getElementById('spinner');
+            const submitBtn = document.getElementById('submitBtn');
+
+            emailIcon.addEventListener('click', function() {
+                overlay.style.display = 'block';
+                emailModal.style.display = 'block';
+            });
+            
+            closeModal.addEventListener('click', closeModalHandler);
+            overlay.addEventListener('click', closeModalHandler);
+            
+            function closeModalHandler() {
+                overlay.style.display = 'none';
+                emailModal.style.display = 'none';
+            }
+            
+            emailModal.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                spinner.style.display = 'block';
+                submitBtn.style.display = 'none';
+                
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    subject: document.getElementById('subject').value,
+                    message: document.getElementById('message').value,
+                    to_email: 'madhumurugesan51@gmail.com' 
+                };
+                
+                const serviceID = 'service_iytenrl';
+                const templateID = 'template_jiqvxjo'; 
+                const userID = '-xANWvgPtLDI45gei'; 
+                
+                emailjs.send(serviceID, templateID, formData, userID)
+                    .then(function(response) {
+                        alert('Message sent successfully!');
+                        contactForm.reset();
+                        closeModalHandler();
+                    }, function(error) {
+                        alert('Failed to send message. Please try again later.');
+                        console.error('Email sending failed:', error);
+                    })
+                    .finally(function() {
+                        spinner.style.display = 'none';
+                        submitBtn.style.display = 'block';
+                    });
+
+            });
+        });
+
+        (function() {
+            var script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js';
+            script.onload = function() {
+                emailjs.init('-xANWvgPtLDI45gei');
+            };
+            document.head.appendChild(script);
+        })();
+    </script>
+    <script src="script.js"></script>
+    
+    <script>
+        function toggleContent(index) {
+            const allContents = document.querySelectorAll('.content-paragraph');
+            const allImages = document.querySelectorAll('.image-container');
+            const currentContent = document.getElementById(`content-${index}`);
+            const currentImage = allImages[index - 1];
+            
+            allContents.forEach(content => content.style.display = 'none');
+            allImages.forEach(img => img.classList.remove('active'));
+            
+            if (currentContent.style.display === 'block') {
+                currentContent.style.display = 'none';
+                currentImage.classList.remove('active');
+            } else {
+                currentContent.style.display = 'block';
+                currentImage.classList.add('active');
+            }
+        }
+        
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.image-container') && !e.target.closest('.content-paragraph')) {
+                document.querySelectorAll('.content-paragraph').forEach(content => {
+                    content.style.display = 'none';
+                });
+                document.querySelectorAll('.image-container').forEach(img => {
+                    img.classList.remove('active');
+                });
+            }
+        });
+    </script>
+        <script>
+$(document).ready(function() {
+    $('.gallery-image').click(function() {
+        const galleryItem = $(this).closest('.gallery-item');
+        const description = galleryItem.find('.description');
+        const fullDesc = galleryItem.find('.full-desc');
+        
+        description.toggle();
+        fullDesc.toggle();
+        
+        $('html, body').animate({
+            scrollTop: galleryItem.offset().top - 20
+        }, 300);
+    });
+    
+    $('.gallery-item').hover(
+        function() {
+            $(this).find('.gallery-image').css('opacity', '0.9');
+        },
+        function() {
+            $(this).find('.gallery-image').css('opacity', '1');
+        }
+    );
+});
+    </script>
+
+</body>
+</html>

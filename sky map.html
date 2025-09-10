@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>sky update Google Map</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  </head>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #78d408, #18cbd1);
+    }
+
+    .map-wrapper {
+      max-width: 100%;
+      margin: auto;
+    }
+
+    .map-container {
+      position: relative;
+      padding-bottom: 56.25%; 
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .map-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 768px) {
+      .map-container {
+        padding-bottom: 75%; 
+      }
+    }
+
+    @media (max-width: 480px) {
+      .map-container {
+        padding-bottom: 100%; 
+      }
+    }
+    .buttons {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .buttons button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .responsive-box {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 20px;
+      display: none; 
+    }
+
+    .responsive-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .responsive-box h2 {
+      font-size: 24px;
+      margin-top: 15px;
+    }
+
+    .responsive-box p {
+      font-size: 16px;
+      color: #555;
+    }
+
+    @media (max-width: 480px) {
+      .responsive-box h2 {
+        font-size: 20px;
+      }
+
+      .responsive-box p {
+        font-size: 14px;
+      }
+    }
+    .responsive-box img{
+      height: 300px;
+      width: 240px;
+      border-radius: 20px;
+    }
+
+
+    .weather h2{
+        text-align: center;
+        color: rgb(27, 27, 27);
+    }
+    .weather{
+         text-align: center;
+         margin: 20px;
+    }
+     .weather p{
+        font-size: 16px;
+        margin-top: 10px;
+        color: rgb(17, 17, 17);
+    }   
+
+  </style>
+</head>
+<body>
+
+  <h2 style="text-align: center;">Sky Update Map</h2>
+
+  <div class="map-wrapper">
+    <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125322.51348863628!2d76.88466076437676!3d11.
+        013957741504875!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859af2f971cb5%3A0x2fc1c81e183ed282
+        !2sCoimbatore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1746845679132!5m2!1sen!2sin"
+         width="600" height="450" style="border:0; align-items: center;" allowfullscreen="" loading="lazy" 
+         referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </iframe>
+    </div>
+  </div>
+  <div class="weather"> 
+    <h2>WEATHER</h2>
+    <p>
+        Weather and climate are fundamentally different, with weather referring to short-term atmospheric 
+        conditions (hours, days, weeks) and climate referring to long-term average weather patterns (usually 30 years). 
+        In essence, weather is what's happening outside right now, while climate is what you can expect to happen in a 
+        place over a long period. 
+    </p>
+   </div>
+  
+  <div class="buttons">
+    <button id="show">Show More</button>
+    <button id="hide">Show Less</button>
+  </div>
+  <div id="content" class="responsive-box">
+    <div>
+    <h2>SKY UPDATE DETAILS</h2>
+    <img src="c a.jpg" alt="Sample Image">
+    <p>
+      Weather and climate are fundamentally different, with weather referring to short-term atmospheric 
+      conditions (hours, days, weeks) and climate referring to long-term average weather patterns (usually 30 years). 
+      In essence, weather is what's happening outside right now, while climate is what you can expect to happen in a 
+      place over a long period. 
+  </p> 
+  </div>
+  <div>
+    <h2>Clear Sky</h2>
+    <img src="clear sky 2.jpg" alt="Sample Image">
+    <p>
+      A "clear sky climate" refers to a hypothetical weather condition where the sky is free of clouds and other hydrometeors, like rain or snow, allowing for the full penetration of solar radiation. This is the basis for understanding the atmospheric and climate conditions when clouds are absent. 
+  </p>
+    </div>
+  <div>
+    <h2>Mist</h2>
+    <img src="mist 2.jpg" alt="Sample Image">
+    <p>
+      Mist is an atmospheric phenomenon characterized by tiny water droplets suspended in the air, reducing visibility to 1 kilometer or more. It's a lighter, less dense form of fog, and often appears as a thin, grayish veil over the landscape. Mist typically forms when moist air cools and condenses, usually at ground level or in areas near water sources. 
+  </p>
+    </div>
+  <div>
+    <h2>Snow</h2>
+    <img src="snow 2.jpg" alt="Sample Image">
+    <p>
+      Snow climates, also known as EF or polar climates, are characterized by persistently cold temperatures, low precipitation, and large annual temperature ranges. These climates occur in high latitudes and at high altitudes, especially in mountainous regions of the Northern and Southern Hemispheres. 
+  </p>
+    </div>
+  <div>
+    <h2>Rain</h2>
+    <img src="rain climate.jpg" alt="Sample Image">
+    <p>
+      A rainy climate, characterized by frequent and substantial rainfall, is a significant factor in shaping ecosystems, agriculture, and human life. It is a period of wet weather, often associated with the monsoon season in many parts of the world. 
+
+  </p>
+    </div>
+  <div>
+    <h2>Cloudy</h2>
+    <img src="cloudy.jpg" alt="Sample Image">
+    <p>
+      A cloudy climate, characterized by frequent and substantial rainfall, is a significant factor in shaping ecosystems, agriculture, and human life. It is a period of wet weather, often associated with the monsoon season in many parts of the world. 
+  
+  </p>
+    </div>
+</div>
+  <script>
+    $(document).ready(function() {
+      $('#show').click(function() {
+        $('#content').slideDown(); 
+      });
+
+      $('#hide').click(function() {
+        $('#content').slideUp(); 
+      });
+    });
+  </script>
+
+</body>
+</html>

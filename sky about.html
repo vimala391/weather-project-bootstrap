@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</head>
+<style>
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  height: 100%;
+  background-color: rgb(50, 43, 75);
+  color: #ddd;
+
+}
+
+html {
+  box-sizing: border-box;
+}
+.about-section {
+  text-align: center;
+  color: white;
+  height: 100%;
+  width: 100%;
+
+}
+h2{
+  margin: 0px;
+  margin-bottom: 40px;
+  margin-top: 10px;
+
+}
+.second{
+  margin: 0px;
+  margin-bottom: 10px;
+  margin-top: 40px;
+
+}
+
+h2:hover{
+      opacity: 0.5;
+    }
+
+.title {
+  color: grey;
+}
+@media (max-width: 768px) {
+     h2 {
+        font-size: 2.5rem;
+    }
+    
+    p{
+        font-size: 1rem;
+    }
+    
+}
+@media (max-width: 480px) {
+    h2 {
+        font-size: 2rem;
+    }
+     p {
+        font-size: 1rem;
+    }
+    .second-button {
+        padding: 10px 25px;
+        font-size: 1rem;
+    }
+}
+.second-button {
+    display: inline-block;
+    background-color: rgb(12, 12, 12);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border: 2px solid #1a1919;
+    animation: fadeInUp 1s ease-out;
+}
+.second-button:hover {
+    background-color: transparent;
+    color: #302f2f;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+.second {
+  text-align: center;
+  color: white;
+  height: 100%;
+  width: 100%;
+
+}
+
+.gallery-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.gallery-container h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.gallery-item {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    background-color: white;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-image:hover {
+    opacity: 0.9;
+}
+
+.gallery-content {
+    padding: 15px;
+}
+
+.gallery-content h3 {
+    margin-top: 0;
+    color: #444;
+}
+
+.description {
+    color: #666;
+    font-size: 14px;
+}
+
+.full-desc {
+    color: #444;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+.second-button {
+    display: inline-block;
+    background-color: rgb(218, 211, 211);
+    color: rgb(14, 13, 13);
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border: 2px solid #1a1919;
+    animation: fadeInUp 1s ease-out;
+}
+.second-button:hover {
+    background-color: transparent;
+    color:white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+.second {
+  text-align: center;
+  height: 100%;
+  width: 100%;
+}
+footer {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3px;
+    background-color: #080808;
+    color: white;
+
+}
+
+footer p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 1.5s ease-out;
+}
+
+
+</style>
+  <body>
+    <script>
+$(document).ready(function() {
+    $('.gallery-image').click(function() {
+        const galleryItem = $(this).closest('.gallery-item');
+        const description = galleryItem.find('.description');
+        const fullDesc = galleryItem.find('.full-desc');
+        
+        description.toggle();
+        fullDesc.toggle();
+        
+        $('html, body').animate({
+            scrollTop: galleryItem.offset().top - 20
+        }, 300);
+    });
+    
+    $('.gallery-item').hover(
+        function() {
+            $(this).find('.gallery-image').css('opacity', '0.9');
+        },
+        function() {
+            $(this).find('.gallery-image').css('opacity', '1');
+        }
+    );
+});
+    </script>
+
+<div class="about-section">
+    <br>
+    <br>
+
+  <h2> About Sky Update</h2>
+<br>
+    <div class="gallery-container">
+        <h1>Weathers</h1>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="clear sky 2.jpg" alt="clear sky" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Clear Sky</h3>
+                    <p class="description">  A "clear sky climate" refers to a hypothetical weather condition where sky is free of clouds and other hydrometeors, like rain or snow, allowing for the full
+                          penetration of solar radiation. 
+                    </p>
+                    <p class="full-desc" style="display: none;">This is the basis for understanding the atmospheric and climate conditions when clouds are absent. 
+                    </p>
+                                          <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="2 rain.jpg" alt="rain" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Rainy</h3>
+                    <p class="description"> A rainy climate, characterized by frequent and substantial rainfall, is a significant factor
+                         in shaping ecosystems, agriculture, and human life </p>
+                    <p class="full-desc" style="display: none;">It is a period of wet weather, 
+                        often associated with the monsoon season in many parts of the world.</p>
+                                              <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="cloudy.jpg" alt="cloudy" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>cloudy</h3>
+                    <p class="description"> A cloudy climate, characterized by frequent and substantial rainfall, is a significant factor
+                         in shaping ecosystems, agriculture, and human life </p>
+                    <p class="full-desc" style="display: none;">It is a period of wet weather, 
+                        often associated with the monsoon season in many parts of the world.</p>
+                                              <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+
+                </div>
+            </div>
+                 <div class="gallery-item">
+                <img src="flood.jpg" alt="rain" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Flood</h3>
+                    <p class="description"> A flood climate, characterized by frequent and substantial rainfall, is a significant factor
+                         in shaping ecosystems, agriculture, and human life </p>
+                    <p class="full-desc" style="display: none;">It is a period of wet weather, 
+                        often associated with the monsoon season in many parts of the world.</p>
+                                              <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="tornado.jpg" alt="rain" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Tornado</h3>
+                    <p class="description"> A tornado climate, characterized by frequent and substantial rainfall, is a significant factor
+                         in shaping ecosystems, agriculture, and human life </p>
+                    <p class="full-desc" style="display: none;">It is a period of wet weather, 
+                        often associated with the monsoon season in many parts of the world.</p>
+                                              <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="windy.jpg" alt="windy" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Windy</h3>
+                    <p class="description"> A windy climate, characterized by frequent and substantial rainfall, is a significant factor
+                         in shaping ecosystems, agriculture, and human life </p>
+                    <p class="full-desc" style="display: none;">It is a period of wet weather, 
+                        often associated with the monsoon season in many parts of the world.</p>
+                                              <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="snow 2.jpg" alt="snow class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Snow</h3>
+                    <p class="description">Snow climates, also known as EF or polar climates, are characterized by persistently 
+                         temperatures, low precipitation, and large annual temperature ranges. 
+                    </p>
+                    <p class="full-desc" style="display: none;">These climates occur in high latitudes and at high altitudes, especially in mountainous regions of the Northern 
+                        and Southern Hemispheres. 
+                      </p>
+                      <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+                </div>
+            </div>
+                        <div class="gallery-item">
+                <img src="thunder and lighting778.jpg" alt="snow class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Thunder And Lighting</h3>
+                    <p class="description">thunder and lighting climates, also known as EF or polar climates, are characterized by persistently 
+                         temperatures, low precipitation, and large annual temperature ranges. 
+                    </p>
+                    <p class="full-desc" style="display: none;">These climates occur in high latitudes and at high altitudes, especially in mountainous regions of the Northern 
+                        and Southern Hemispheres. 
+                      </p>
+                                            <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="misttt.jpg" alt="mist" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Mist </h3>
+                    <p class="description">Mist is an atmospheric phenomenon characterized by tiny water droplets suspended in the air, reducing 
+                        visibility to 1 kilometer or more. It's a lighter, less dense form of fog, and often appears as a thin, grayish veil over the landscape.
+                    </p>
+                                                                <a href="https://en.wikipedia.org/wiki/Weather">see more</a>
+
+                    <p class="full-desc" style="display: none;"> Mist typically forms when moist air cools and condenses, usually at ground level or in areas near water sources. 
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="second">
+      <p> Weather and climate are fundamentally different, with weather referring to short-term atmospheric 
+        conditions (hours, days, weeks) and climate referring to long-term average weather patterns (usually 30 years).
+
+</p>
+    </div>   
+    <script src="script.js"></script>
+<a href="sky update.html" class="second-button">BACK</a>
+<br>
+<br>
+        <br>
+        <br>
+        <br>
+
+</div>
+</body>
+        <footer>
+                <p class="copyright">© 2025 Skyupdate Weather Services. All rights reserved.</p>
+    </footer>
+
+</html>

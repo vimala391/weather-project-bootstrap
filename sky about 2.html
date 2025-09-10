@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>about page</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    background-color: #f5f5f5;
+}
+
+.gallery-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.gallery-container h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.gallery-item {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    background-color: white;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-image:hover {
+    opacity: 0.9;
+}
+
+.gallery-content {
+    padding: 15px;
+}
+
+.gallery-content h3 {
+    margin-top: 0;
+    color: #444;
+}
+
+.description {
+    color: #666;
+    font-size: 14px;
+}
+
+.full-desc {
+    color: #444;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+.second-button {
+    display: inline-block;
+    background-color: rgb(121, 114, 114);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border: 2px solid #1a1919;
+    animation: fadeInUp 1s ease-out;
+}
+.second-button:hover {
+    background-color: transparent;
+    color: #302f2f;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+.second {
+  text-align: center;
+  color: rgb(20, 20, 20);
+  height: 100%;
+  width: 100%;
+}
+
+</style>
+<body>
+    <script>
+$(document).ready(function() {
+    $('.gallery-image').click(function() {
+        const galleryItem = $(this).closest('.gallery-item');
+        const description = galleryItem.find('.description');
+        const fullDesc = galleryItem.find('.full-desc');
+        
+        description.toggle();
+        fullDesc.toggle();
+        
+        $('html, body').animate({
+            scrollTop: galleryItem.offset().top - 20
+        }, 300);
+    });
+    
+    $('.gallery-item').hover(
+        function() {
+            $(this).find('.gallery-image').css('opacity', '0.9');
+        },
+        function() {
+            $(this).find('.gallery-image').css('opacity', '1');
+        }
+    );
+});
+    </script>
+    <div class="gallery-container">
+        <h1>About Sky Update</h1>
+        
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="clear sky 2.jpg" alt="clear sky" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Clear Sky</h3>
+                    <p class="description"> 
+                         A "clear sky climate" refers to a hypothetical weather condition where sky is free of clouds and other hydrometeors, like rain or snow, allowing for the full
+                          penetration of solar radiation. 
+                    </p>
+                    <p class="full-desc" style="display: none;">This is the basis for understanding the atmospheric and climate conditions when clouds are absent. 
+                    </p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="2 rain.jpg" alt="rain" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Rainy</h3>
+                    <p class="description"> A rainy climate, characterized by frequent and substantial rainfall, is a significant factor
+                         in shaping ecosystems, agriculture, and human life </p>
+                    <p class="full-desc" style="display: none;">It is a period of wet weather, 
+                        often associated with the monsoon season in many parts of the world.</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="cloudy.jpg" alt="cloudy" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>cloudy</h3>
+                    <p class="description"> A cloudy climate, characterized by frequent and substantial rainfall, is a significant factor
+                         in shaping ecosystems, agriculture, and human life </p>
+                    <p class="full-desc" style="display: none;">It is a period of wet weather, 
+                        often associated with the monsoon season in many parts of the world.</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="windy.jpg" alt="windy" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Windy</h3>
+                    <p class="description"> A windy climate, characterized by frequent and substantial rainfall, is a significant factor
+                         in shaping ecosystems, agriculture, and human life </p>
+                    <p class="full-desc" style="display: none;">It is a period of wet weather, 
+                        often associated with the monsoon season in many parts of the world.</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="snow 2.jpg" alt="snow class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Snow</h3>
+                    <p class="description">Snow climates, also known as EF or polar climates, are characterized by persistently 
+                         temperatures, low precipitation, and large annual temperature ranges. 
+                    </p>
+                    <p class="full-desc" style="display: none;">These climates occur in high latitudes and at high altitudes, especially in mountainous regions of the Northern 
+                        and Southern Hemispheres. 
+                      </p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="mist 2.jpg" alt="mist" class="gallery-image">
+                <div class="gallery-content">
+                    <h3>Mist </h3>
+                    <p class="description">Mist is an atmospheric phenomenon characterized by tiny water droplets suspended in the air, reducing 
+                        visibility to 1 kilometer or more. It's a lighter, less dense form of fog, and often appears as a thin, grayish veil over the landscape.
+                    </p>
+                    <p class="full-desc" style="display: none;"> Mist typically forms when moist air cools and condenses, usually at ground level or in areas near water sources. 
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+    <br>
+    <br>
+    <div class="second">
+        <p>
+            Weather refers to the short-term, daily atmospheric conditions at a specific location, 
+            while climate represents the long-term average weather patterns of a region. 
+        </p>
+        <br>
+        <br>
+        <br>
+        <br>
+
+        <a href="sky update.html" class="second-button">BACK</a>
+        
+    <script src="script.js"></script>
+</body>
+</html>
